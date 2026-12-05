@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090f">
+  <title>سامانه جامع تعاملی</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="eyebrow">SMART EXAM PLATFORM</div>
+      <h1>INTERACTIVE EXAM</h1>
+      <p>سامانه جامع تعاملی</p>
+    </header>
+
+    <section class="panel setup" id="setupPanel">
+      <h2>تنظیم آزمون</h2>
+      <div class="setup-grid">
+        <label>تعداد سؤال
+          <input id="questionCount" type="number" min="1" max="300" value="30">
+        </label>
+        <label>مدت آزمون (دقیقه)
+          <input id="duration" type="number" min="1" max="600" value="60">
+        </label>
+      </div>
+      <p class="hint">کلید پاسخ را وارد کن؛ برای سؤال‌های بدون کلید، گزینه «بدون پاسخ صحیح» را انتخاب کن.</p>
+      <div id="keyEditor" class="key-editor"></div>
+      <button id="startBtn" class="primary">شروع آزمون</button>
+    </section>
+
+    <section class="panel exam hidden" id="examPanel">
+      <div class="exam-top">
+        <div><span class="muted">زمان باقی‌مانده</span><strong id="timer">00:00</strong></div>
+        <div><span class="muted">سؤال</span><strong id="progress">1 / 30</strong></div>
+      </div>
+      <div class="question-card">
+        <div class="question-number" id="questionNumber">سؤال ۱</div>
+        <p>گزینه پاسخ خود را انتخاب کن:</p>
+        <div class="options" id="options"></div>
+        <button id="clearBtn" class="ghost">پاک کردن پاسخ</button>
+      </div>
+      <div class="navigation">
+        <button id="prevBtn" class="ghost">قبلی</button>
+        <button id="nextBtn" class="primary">بعدی</button>
+      </div>
+      <div class="overview">
+        <h3>پاسخ‌برگ</h3>
+        <div id="questionGrid" class="question-grid"></div>
+      </div>
+      <button id="finishBtn" class="finish">پایان و تصحیح آزمون</button>
+    </section>
+
+    <section class="panel results hidden" id="resultsPanel">
+      <h2>نتیجه آزمون</h2>
+      <div class="stats" id="stats"></div>
+      <h3>پاسخ‌برگ تصحیح‌شده</h3>
+      <div id="resultGrid" class="result-grid"></div>
+      <button id="restartBtn" class="primary">ساخت آزمون جدید</button>
+    </section>
+
+    <footer>ساخته شده توسط سجاد قهرمانی</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
